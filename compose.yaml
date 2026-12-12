@@ -1,0 +1,39 @@
+name: breezy
+x-app: &app
+  build: .
+  environment: &connection
+    AMQP_URL: amqp://breezy:localdemo@rabbitmq:5672/%2F
+  depends_on:
+    rabbitmq:
+      condition: service_healthy
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: breezy
+      RABBITMQ_DEFAULT_PASS: localdemo
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - brokerdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 8s
+      retries: 20
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8002:8002"
+    environment:
+      <<: *connection
+      BREEZY_DB: /data/breezy.sqlite
+    volumes:
+      - plans:/data
+  worker:
+    <<: *app
+    command: ["python", "worker.py"]
+volumes:
+  plans:
+  brokerdata:

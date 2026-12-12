@@ -1,0 +1,29 @@
+test_all_rain_is_different_from_provider_failure (tests.test_acceptance.LaundryJourney.test_all_rain_is_different_from_provider_failure) ... ok
+test_bad_input_and_missing_job (tests.test_acceptance.LaundryJourney.test_bad_input_and_missing_job) ... ok
+test_duplicate_cannot_replace_a_completed_plan (tests.test_acceptance.LaundryJourney.test_duplicate_cannot_replace_a_completed_plan) ... ok
+test_queued_to_completed_and_persistent (tests.test_acceptance.LaundryJourney.test_queued_to_completed_and_persistent) ... ok
+test_unavailable_broker_keeps_outbox_for_restart (tests.test_acceptance.LaundryJourney.test_unavailable_broker_keeps_outbox_for_restart) ... ok
+test_composite_boundary (tests.test_unit.RuleTests.test_composite_boundary) ... ok
+test_driest_differs_from_earliest (tests.test_unit.RuleTests.test_driest_differs_from_earliest) ... ok
+test_initial_slice_regression (tests.test_unit.RuleTests.test_initial_slice_regression) ... ok
+test_last_start_ends_at_six (tests.test_unit.RuleTests.test_last_start_ends_at_six) ... ok
+test_null_is_a_completed_result (tests.test_unit.RuleTests.test_null_is_a_completed_result) ... ok
+test_one_wet_hour_rejects_whole_block (tests.test_unit.RuleTests.test_one_wet_hour_rejects_whole_block) ... ok
+test_bad_json_rejected_without_requeue (tests.test_unit.TransportTests.test_bad_json_rejected_without_requeue) ... Rejecting invalid JSON or schema on breezy.v1.requests
+ok
+test_mismatched_id_is_rejected (tests.test_unit.TransportTests.test_mismatched_id_is_rejected) ... Rejecting mismatched correlation ID on breezy.v1.requests
+ok
+test_no_ack_on_publish_failure (tests.test_unit.TransportTests.test_no_ack_on_publish_failure) ... ok
+test_partial_reply_does_not_validate (tests.test_unit.TransportTests.test_partial_reply_does_not_validate) ... ok
+test_publish_before_ack (tests.test_unit.TransportTests.test_publish_before_ack) ... ok
+test_bad_schema_causes_failure (tests.test_unit.WeatherTests.test_bad_schema_causes_failure) ... ok
+test_cache_is_scoped_and_expires (tests.test_unit.WeatherTests.test_cache_is_scoped_and_expires) ... ok
+test_missing_hour_fails_instead_of_splicing (tests.test_unit.WeatherTests.test_missing_hour_fails_instead_of_splicing) ... ok
+test_permanent_failure_is_not_retried_or_cached (tests.test_unit.WeatherTests.test_permanent_failure_is_not_retried_or_cached) ... ok
+test_rain_ending_at_nine_maps_to_the_eight_oclock_slot (tests.test_unit.WeatherTests.test_rain_ending_at_nine_maps_to_the_eight_oclock_slot) ... ok
+test_retry_once (tests.test_unit.WeatherTests.test_retry_once) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.092s
+
+OK

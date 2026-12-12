@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breezy — Laundry planner</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css">
+<main>
+  <nav><a class="brand" href="/"><svg viewBox="0 0 40 34" width="38" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">
+    <path d="M4 12H20C31 12 24 -3 17 5M3 18H30C41 18 37 4 31 10M9 24H22C33 24 27 37 21 30"/></svg>Breezy</a>
+    <a href="/docs" target="_blank">Explore the API →</a></nav>
+  <section class="hero">
+    <div class="headline">
+      <small>TOMORROW’S LAUNDRY</small>
+      <h1>When should I<br>hang it out?</h1>
+      <p>Find a three-hour stretch for line drying between 8 AM and 6 PM, in your city’s local time.</p>
+    </div>
+    <svg viewBox="0 0 455 230" aria-hidden="true" class="drawing">
+      <circle cx="337" cy="68" r="55" fill="#ffc656"/>
+      <path d="M232 63a22 22 0 0 1 38-13a27 27 0 0 1 51 14a15 15 0 0 1 13 18h-111a11 11 0 0 1 9-19" fill="white"/>
+      <path d="M3 48Q235 153 452 43" fill="none" stroke="#203963" stroke-width="2.4"/>
+      <g transform="translate(51 68) rotate(12)" stroke="#24395b" stroke-width="2">
+        <rect width="86" height="113" rx="4" fill="#f79e8c"/>
+        <path d="M1 83H85M1 96H85" stroke="#fff4db" stroke-width="6"/>
+        <path d="M10 -6V9M75 -6V9" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(187 97) rotate(-2)" stroke="#24395b" stroke-width="2" stroke-linejoin="round">
+        <path d="M0 0H22Q39 27 56 0H78L112 24L94 51L77 39L78 110H-2L0 39L-18 51L-35 24Z" fill="#fffcf3"/>
+        <path d="M0 53H77M0 70H77M0 87H77" stroke="#7e9fdf" stroke-width="8"/>
+        <path d="M8 -6V9M68 -6V9" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(318 85) rotate(-16)" stroke="#24395b" stroke-width="2" stroke-linejoin="round">
+        <path id="sock" d="M0 0H32V52L46 64Q54 82 33 85L1 68Z" fill="#a6caa5"/>
+        <use href="#sock" x="48" y="-2"/>
+        <path d="M0 12H32M48 10H80" stroke="#fff" stroke-width="6"/>
+        <path d="M7 -6V7M56 -9V4" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </section>
+  <form id="plan">
+    <label>City<select id="city" required></select></label>
+    <label>Priority<select id="preference"><option value="driest">Driest conditions</option>
+      <option value="earliest">Earliest start</option></select></label>
+    <button id="find" disabled>Find a window <span>→</span></button>
+  </form>
+  <section id="output" aria-live="polite">
+    <div class="top"><small id="location">YOUR FORECAST</small><span id="state">Ready</span></div>
+    <h2 id="window">Choose your city to get started.</h2>
+    <p id="note">Breezy compares the rain chance, humidity and wind across eight possible start times.</p>
+    <div id="weather" hidden>
+      <div id="strip"></div>
+      <div id="legend">Each column shows the start of the hour and its chance of rain.</div>
+    </div>
+    <div id="ref" hidden><a id="job" target="_blank">Open result JSON →</a><button id="check" hidden>Check again</button></div>
+  </section>
+  <details><summary>How does Breezy choose a window?</summary>
+    <p>Every hour needs less than a 30% chance of rain. The three-hour average humidity must be under 70%, or under 80% with average wind of at least 10 km/h. These are planning rules, and drying time will vary.</p>
+    <p>Earliest picks the first qualifying start. Driest minimizes the highest hourly rain chance, then average humidity, then start time. Highlighted columns mark the chosen hours.</p>
+  </details>
+  <footer>Weather data by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> under
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Hourly forecasts are grouped and ranked by Breezy.</footer>
+</main>
+<script src="/static/app.js"></script>
+</html>

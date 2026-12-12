@@ -1,0 +1,70 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #16385F
+skinparam shadowing false
+skinparam arrowColor #315CAB
+skinparam arrowFontColor #16385F
+skinparam arrowFontSize 13
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam nodesep 26
+skinparam ranksep 34
+skinparam padding 4
+skinparam roundcorner 9
+skinparam classBackgroundColor #E9F2FF
+skinparam classBorderColor #315CAB
+skinparam actorBackgroundColor #E9F2FF
+skinparam actorBorderColor #315CAB
+skinparam usecaseBackgroundColor #E9F2FF
+skinparam usecaseBorderColor #315CAB
+skinparam componentBackgroundColor #E9F2FF
+skinparam componentBorderColor #315CAB
+skinparam rectangleBackgroundColor #F9FAFC
+skinparam rectangleBorderColor #315CAB
+skinparam nodeBackgroundColor #F9FAFC
+skinparam nodeBorderColor #315CAB
+skinparam queueBackgroundColor #E9F2FF
+skinparam queueBorderColor #315CAB
+skinparam databaseBackgroundColor #E9F2FF
+skinparam databaseBorderColor #315CAB
+skinparam participantBackgroundColor #E9F2FF
+skinparam participantBorderColor #315CAB
+skinparam cloudBackgroundColor #E9F2FF
+skinparam cloudBorderColor #315CAB
+skinparam sequenceGroupBackgroundColor #E9F2FF
+skinparam sequenceGroupBorderColor #315CAB
+skinparam sequenceParticipantBackgroundColor #E9F2FF
+skinparam sequenceParticipantBorderColor #315CAB
+skinparam sequenceLifeLineBackgroundColor #E9F2FF
+skinparam sequenceLifeLineBorderColor #315CAB
+skinparam sequenceArrowColor #315CAB
+skinparam sequenceArrowFontColor #16385F
+skinparam stereotypeCBackgroundColor #E9F2FF
+
+left to right direction
+actor Resident as user
+node "REST service" {
+  [FastAPI] as api
+  [Relay] as relay
+  database "SQLite\njobs and outbox" as db
+}
+node "RabbitMQ" {
+  queue "requests" as req
+  queue "results" as res
+}
+node "Worker process" {
+  [Forecast consumer] as worker
+  [Planner and forecast cache] as plan
+}
+cloud "Open-Meteo" as weather
+user --> api : POST and GET
+api --> db : save and read
+relay --> db : dispatch and finish
+relay --> req : Job
+req --> worker : Job
+worker --> plan : plan
+plan --> weather : HTTPS
+worker --> res : Reply
+res --> relay : Reply
+@enduml

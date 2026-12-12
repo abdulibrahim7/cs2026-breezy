@@ -1,0 +1,90 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #16385F
+skinparam shadowing false
+skinparam arrowColor #315CAB
+skinparam arrowFontColor #16385F
+skinparam arrowFontSize 13
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam nodesep 26
+skinparam ranksep 34
+skinparam padding 4
+skinparam roundcorner 9
+skinparam classBackgroundColor #E9F2FF
+skinparam classBorderColor #315CAB
+skinparam actorBackgroundColor #E9F2FF
+skinparam actorBorderColor #315CAB
+skinparam usecaseBackgroundColor #E9F2FF
+skinparam usecaseBorderColor #315CAB
+skinparam componentBackgroundColor #E9F2FF
+skinparam componentBorderColor #315CAB
+skinparam rectangleBackgroundColor #F9FAFC
+skinparam rectangleBorderColor #315CAB
+skinparam nodeBackgroundColor #F9FAFC
+skinparam nodeBorderColor #315CAB
+skinparam queueBackgroundColor #E9F2FF
+skinparam queueBorderColor #315CAB
+skinparam databaseBackgroundColor #E9F2FF
+skinparam databaseBorderColor #315CAB
+skinparam participantBackgroundColor #E9F2FF
+skinparam participantBorderColor #315CAB
+skinparam cloudBackgroundColor #E9F2FF
+skinparam cloudBorderColor #315CAB
+skinparam sequenceGroupBackgroundColor #E9F2FF
+skinparam sequenceGroupBorderColor #315CAB
+skinparam sequenceParticipantBackgroundColor #E9F2FF
+skinparam sequenceParticipantBorderColor #315CAB
+skinparam sequenceLifeLineBackgroundColor #E9F2FF
+skinparam sequenceLifeLineBorderColor #315CAB
+skinparam sequenceArrowColor #315CAB
+skinparam sequenceArrowFontColor #16385F
+skinparam stereotypeCBackgroundColor #E9F2FF
+
+hide empty members
+abstract class Consumer {
+  +take(channel)
+  {abstract} +handle(channel, message)
+}
+class ForecastConsumer
+class ResultConsumer
+class Relay {
+  +step(channel)
+}
+class JobStore {
+  +add(job)
+  +pending()
+  +sent(id)
+  +finish(reply)
+}
+class Planner {
+  +plan(job)
+}
+interface Forecast {
+  +hours(city, day)
+}
+class CachedForecast
+class RetryingForecast
+class OpenMeteo
+class "select_start" as choose <<function>>
+class AllOf
+class AnyOf
+class "earliest / driest" as rankings <<strategies>>
+Consumer <|-- ForecastConsumer
+Consumer <|-- ResultConsumer
+ForecastConsumer --> Planner
+ResultConsumer --> JobStore
+Relay --> ResultConsumer
+Relay --> JobStore
+Planner --> Forecast
+Planner ..> choose
+choose ..> AllOf : policy
+AllOf o-- AnyOf
+choose ..> rankings
+Forecast <|.. CachedForecast
+Forecast <|.. RetryingForecast
+Forecast <|.. OpenMeteo
+CachedForecast --> RetryingForecast : wraps
+RetryingForecast --> OpenMeteo : wraps
+@enduml

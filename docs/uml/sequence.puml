@@ -1,0 +1,73 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #16385F
+skinparam shadowing false
+skinparam arrowColor #315CAB
+skinparam arrowFontColor #16385F
+skinparam arrowFontSize 13
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam nodesep 26
+skinparam ranksep 34
+skinparam padding 4
+skinparam roundcorner 9
+skinparam classBackgroundColor #E9F2FF
+skinparam classBorderColor #315CAB
+skinparam actorBackgroundColor #E9F2FF
+skinparam actorBorderColor #315CAB
+skinparam usecaseBackgroundColor #E9F2FF
+skinparam usecaseBorderColor #315CAB
+skinparam componentBackgroundColor #E9F2FF
+skinparam componentBorderColor #315CAB
+skinparam rectangleBackgroundColor #F9FAFC
+skinparam rectangleBorderColor #315CAB
+skinparam nodeBackgroundColor #F9FAFC
+skinparam nodeBorderColor #315CAB
+skinparam queueBackgroundColor #E9F2FF
+skinparam queueBorderColor #315CAB
+skinparam databaseBackgroundColor #E9F2FF
+skinparam databaseBorderColor #315CAB
+skinparam participantBackgroundColor #E9F2FF
+skinparam participantBorderColor #315CAB
+skinparam cloudBackgroundColor #E9F2FF
+skinparam cloudBorderColor #315CAB
+skinparam sequenceGroupBackgroundColor #E9F2FF
+skinparam sequenceGroupBorderColor #315CAB
+skinparam sequenceParticipantBackgroundColor #E9F2FF
+skinparam sequenceParticipantBorderColor #315CAB
+skinparam sequenceLifeLineBackgroundColor #E9F2FF
+skinparam sequenceLifeLineBorderColor #315CAB
+skinparam sequenceArrowColor #315CAB
+skinparam sequenceArrowFontColor #16385F
+skinparam stereotypeCBackgroundColor #E9F2FF
+
+hide footbox
+actor Browser
+participant "API and relay" as api
+queue RabbitMQ as mq
+participant Worker as worker
+participant "Open-Meteo" as provider
+Browser -> api : POST /api/plans
+api -> api : Commit job and outbox
+api --> Browser : 202 and Location
+api ->> mq : Publish Job
+mq --> api : Confirm
+api -> api : Remove outbox row
+worker -> mq : Get request
+mq --> worker : Job
+opt Cache miss
+  worker -> provider : GET hourly forecast
+  provider --> worker : JSON arrays
+end
+worker -> worker : Filter and rank blocks
+worker ->> mq : Publish Reply
+mq --> worker : Confirm
+worker -> mq : Acknowledge Job
+api -> mq : Get result
+mq --> api : Reply
+api -> api : Store first result
+api -> mq : Acknowledge Reply
+Browser -> api : GET /api/plans/{id}
+api --> Browser : 200 with result
+@enduml
